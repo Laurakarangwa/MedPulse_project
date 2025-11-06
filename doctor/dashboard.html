@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard - MedPulse</title>
+  <link rel="stylesheet" href="doctor.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="nav-brand">MedPulse</h1>
+      <div class="nav-links">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="qr-scanner.html">QR Scanner</a>
+        <a href="patient-search.html">Patient Search</a>
+        <a href="../index.html">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="welcome-section">
+      <h2>Welcome, <span id="doctorName">Dr. Name</span></h2>
+      <p class="doctor-id">Doctor ID: <span id="doctorId">D-12345</span></p>
+      <p class="hospital-name">Hospital: <span id="hospitalName">Hospital Name</span></p>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dashboard-card">
+        <div class="card-icon">📱</div>
+        <h3>Scan QR Code</h3>
+        <p>Scan patient QR code for quick access</p>
+        <a href="qr-scanner.html" class="card-link">Scan Now →</a>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-icon">🔍</div>
+        <h3>Search Patient</h3>
+        <p>Search patients by name or ID</p>
+        <a href="patient-search.html" class="card-link">Search Now →</a>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-icon">📋</div>
+        <h3>My Patients</h3>
+        <p>View your patient list</p>
+        <a href="my-patients.html" class="card-link">View Patients →</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

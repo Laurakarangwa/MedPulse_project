@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register Patient - MedPulse</title>
+  <link rel="stylesheet" href="hospital.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="nav-brand">MedPulse</h1>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="register-doctor.html">Register Doctor</a>
+        <a href="register-patient.html" class="active">Register Patient</a>
+        <a href="doctors.html">Manage Doctors</a>
+        <a href="patients.html">Manage Patients</a>
+        <a href="../index.html">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <h2>Register New Patient</h2>
+    
+    <div class="form-section">
+      <form class="registration-form" id="patientForm">
+        <div class="form-group">
+          <label for="patientName">Patient Full Name</label>
+          <input type="text" id="patientName" name="patientName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="patientEmail">Email Address</label>
+          <input type="email" id="patientEmail" name="patientEmail" required />
+        </div>
+
+        <div class="form-group">
+          <label for="dateOfBirth">Date of Birth</label>
+          <input type="date" id="dateOfBirth" name="dateOfBirth" required />
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="">Select gender...</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Create Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required />
+        </div>
+
+        <button type="submit" class="submit-btn">Register Patient</button>
+      </form>
+
+      <div id="success-message" class="success-message" style="display: none;">
+        <h3>Patient Registered Successfully!</h3>
+        <p><strong>Patient ID:</strong> <span id="generatedPatientId"></span></p>
+        <p>Please share this ID with the patient for login.</p>
+        <button onclick="window.print()" class="print-btn">Print Patient ID</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('patientForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Generate Patient ID
+      const patientId = 'P-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+      
+      // Display success message
+      document.getElementById('generatedPatientId').textContent = patientId;
+      document.getElementById('success-message').style.display = 'block';
+      document.getElementById('patientForm').reset();
+      
+      // In real app, this would send data to backend
+      console.log('Patient registered:', {
+        id: patientId,
+        name: document.getElementById('patientName').value,
+        email: document.getElementById('patientEmail').value
+      });
+    });
+  </script>
+</body>
+</html>
+
